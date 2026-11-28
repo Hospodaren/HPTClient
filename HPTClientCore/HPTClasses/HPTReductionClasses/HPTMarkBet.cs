@@ -47,7 +47,7 @@ namespace HPTClient
             V6Visibility = (BetType.Code, RaceDayInfo.Jackpot) switch
             {
                 ("V64" or "V65" or "GS75", _) => System.Windows.Visibility.Visible,
-                ("V75", > 0) => System.Windows.Visibility.Visible,
+                ("V75", 0) => System.Windows.Visibility.Visible,
                 _=> System.Windows.Visibility.Collapsed
             };
             
