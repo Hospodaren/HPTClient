@@ -104,15 +104,16 @@ namespace HPTClient
                     }
                     else
                     {
-                        switch (MarkBet.RaceDayInfo.BetType.Code)
-                        {
-                            case "V4":
-                                field = 20;
-                                break;
-                            default:
-                                field = 15;
-                                break;
-                        }
+                        field = 20;
+                        // switch (MarkBet.RaceDayInfo.BetType.Code)
+                        // {
+                        //     case "V4":
+                        //         field = 20;
+                        //         break;
+                        //     default:
+                        //         field = 15;
+                        //         break;
+                        // }
                     }
                 }
                 return field;
@@ -456,40 +457,54 @@ namespace HPTClient
             return legArray;
         }
 
-        internal string AddLeg(string uniqueCode)
-        {
-            var numbers = uniqueCode.ToCharArray()
-                .Select(c => ConvertCharToInt(c)).ToArray();
-
-            var marks = Enumerable.Range(1, NumberOfMarksInLeg)
-                .Select(h => numbers.Contains(h) ? "1" : "0")
-                .Aggregate((selectedStrings, next) => selectedStrings + next);
-
-            return marks;
-        }
+        // internal string AddLeg(string uniqueCode)
+        // {
+        //     var numbers = uniqueCode.ToCharArray()
+        //         .Select(c => ConvertCharToInt(c)).ToArray();
+        //
+        //     var marks = Enumerable.Range(1, NumberOfMarksInLeg)
+        //         .Select(h => numbers.Contains(h) ? "1" : "0")
+        //         .Aggregate((selectedStrings, next) => selectedStrings + next);
+        //
+        //     return marks;
+        // }
 
         internal string AddLeg(HPTRace race)
         {
-            var numbers = race.HorseListSelected.Select(h => h.StartNr).ToArray();
+            var numbers = race.HorseListSelected.Select(h => h.StartNr);//.ToArray();
 
-            var marks = Enumerable.Range(1, NumberOfMarksInLeg)
-                .Select(h => numbers.Contains(h) ? "1" : "0")
-                .Aggregate((selectedStrings, next) => selectedStrings + next);
+            var marksChars = Enumerable.Range(1, NumberOfMarksInLeg)
+                .Select(h => numbers.Contains(h) ? '1' : '0')
+                .ToArray();
+            
+            return new string(marksChars);
 
-            return marks;
+            // var marks = Enumerable.Range(1, NumberOfMarksInLeg)
+            //     .Select(h => numbers.Contains(h) ? "1" : "0")
+            //     .Aggregate((selectedStrings, next) => selectedStrings + next);
+            //
+            // return marks;
         }
 
         internal string AddLeg(IEnumerable<HPTHorse> horseList)
         {
             try
             {
-                var numbers = horseList.Select(h => h.StartNr);
+                var numbers = horseList.Select(h => h.StartNr);//.ToArray();
 
-                var marks = Enumerable.Range(1, NumberOfMarksInLeg)
-                    .Select(h => numbers.Contains(h) ? "1" : "0")
-                    .Aggregate((selectedStrings, next) => selectedStrings + next);
-
-                return marks;
+                var marksChars = Enumerable.Range(1, NumberOfMarksInLeg)
+                    .Select(h => numbers.Contains(h) ? '1' : '0')
+                    .ToArray();
+            
+                return new string(marksChars);
+                
+                // var numbers = horseList.Select(h => h.StartNr);
+                //
+                // var marks = Enumerable.Range(1, NumberOfMarksInLeg)
+                //     .Select(h => numbers.Contains(h) ? "1" : "0")
+                //     .Aggregate((selectedStrings, next) => selectedStrings + next);
+                //
+                // return marks;
             }
             catch (Exception exc)
             {
@@ -528,37 +543,37 @@ namespace HPTClient
                 .Select(r => r.NumberOfChosen)
                 .Aggregate((numberOfChosen, next) => numberOfChosen * next);
         }
-
-        internal int ConvertCharToInt(char c)
-        {
-            switch (c)
-            {
-                case 'A':
-                    return 10;
-                case 'B':
-                    return 11;
-                case 'C':
-                    return 12;
-                case 'D':
-                    return 13;
-                case 'E':
-                    return 14;
-                case 'F':
-                    return 15;
-                case 'G':
-                    return 16;
-                case 'H':
-                    return 17;
-                case 'I':
-                    return 18;
-                case 'J':
-                    return 19;
-                case 'K':
-                    return 20;
-                default:
-                    return Convert.ToInt32(c.ToString());
-            }
-        }
+        //
+        // internal int ConvertCharToInt(char c)
+        // {
+        //     switch (c)
+        //     {
+        //         case 'A':
+        //             return 10;
+        //         case 'B':
+        //             return 11;
+        //         case 'C':
+        //             return 12;
+        //         case 'D':
+        //             return 13;
+        //         case 'E':
+        //             return 14;
+        //         case 'F':
+        //             return 15;
+        //         case 'G':
+        //             return 16;
+        //         case 'H':
+        //             return 17;
+        //         case 'I':
+        //             return 18;
+        //         case 'J':
+        //             return 19;
+        //         case 'K':
+        //             return 20;
+        //         default:
+        //             return Convert.ToInt32(c.ToString());
+        //     }
+        // }
 
         #region Create Coupons
 

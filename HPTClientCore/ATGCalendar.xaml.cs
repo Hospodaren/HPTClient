@@ -126,7 +126,7 @@ namespace HPTClient
             }
 
             // Sätt versionstext som ska synas i fönstret
-            Config.VersionText = $"Hjälp på Traven Open Source Stand Alone-rc3. Inga garantier, ingen support, ingen kostnad.";
+            Config.VersionText = $"Hjälp på Traven Open Source Stand Alone-rc. Inga garantier, ingen support, ingen kostnad.";
             VersionText = Config.VersionText;
         }
 
